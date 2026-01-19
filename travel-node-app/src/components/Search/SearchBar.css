@@ -1,0 +1,144 @@
+/* --- CONTAINER CHÍNH --- */
+.search-wrapper {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 360px; /* Độ rộng vừa phải */
+    z-index: 20; /* Nổi lên trên bản đồ */
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- THANH INPUT --- */
+.search-input-container {
+    display: flex;
+    align-items: center;
+    background-color: #1e1e1e; /* Màu nền tối giống Panel */
+    border: 1px solid #333;
+    border-radius: 12px; /* Bo góc mềm mại */
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Đổ bóng sâu */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hiệu ứng khi click vào ô nhập */
+.search-input-container:focus-within {
+    border-color: #2196f3; /* Viền xanh sáng */
+    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.25); /* Glow xanh nhẹ */
+    transform: translateY(-1px); /* Nhích nhẹ lên tạo cảm giác nổi */
+}
+
+/* Icon kính lúp */
+.search-icon {
+    color: #888;
+    font-size: 16px;
+    margin-right: 12px;
+}
+
+/* Ô nhập liệu chính */
+.search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.search-input::placeholder {
+    color: #555; /* Màu chữ gợi ý mờ hơn */
+}
+
+/* Nút Xóa (X) */
+.clear-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.2s;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* --- DANH SÁCH GỢI Ý (DROPDOWN) --- */
+.suggestions-list {
+    margin-top: 8px;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    max-height: 320px;
+    overflow-y: auto; /* Cho phép cuộn dọc */
+    padding: 0;
+    list-style: none;
+    animation: slideDown 0.2s ease-out; /* Hiệu ứng trượt xuống */
+}
+
+/* Tùy chỉnh thanh cuộn cho đẹp (Scrollbar) */
+.suggestions-list::-webkit-scrollbar {
+    width: 6px;
+}
+.suggestions-list::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+.suggestions-list::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+/* Từng dòng địa điểm */
+.suggestion-item {
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #2a2a2a;
+    transition: background 0.15s;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: #2a2a2a; /* Màu nền khi di chuột vào */
+}
+
+/* Tên địa điểm chính (VD: Quán Cơm Tấm) */
+.place-name {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* Địa chỉ chi tiết (VD: Quận 1, HCM) */
+.place-address {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Cắt chữ nếu quá dài (...) */
+}
+
+/* Animation trượt nhẹ */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
